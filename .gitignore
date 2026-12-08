@@ -1,0 +1,13 @@
+/target/
+/data/
+.env
+.env.*
+*.db
+*.sqlite*
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+score.txt
