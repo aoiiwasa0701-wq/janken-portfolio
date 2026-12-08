@@ -10,6 +10,11 @@
   <div class="account-art"><img alt="くうちゃん" width="220" height="220" th:src="@{/art/kuu-happy.webp}"></div>
   <section class="panel account">
     <h1>ログイン</h1>
+    <aside class="notice" th:if="${renderDemo}" aria-label="公開デモのログイン情報">
+      <strong>公開デモのログイン情報</strong><br>
+      メールアドレス <code th:text="${renderDemo.username}"></code><br>
+      パスワード <code style="overflow-wrap:anywhere" th:text="${renderDemo.password}"></code>
+    </aside>
     <p class="form-error" th:if="${param.error}" role="alert">メールアドレスまたはパスワードが正しくありません。</p>
     <form class="registration" method="post" th:action="@{/login}">
       <label for="username">メールアドレス</label>

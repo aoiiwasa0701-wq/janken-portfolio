@@ -47,3 +47,9 @@ Java 17とMavenを用意し、プロジェクト直下で `mvn spring-boot:run` 
 | `MYSQL_JDBC_URL`、`MYSQL_USER`、`MYSQL_PASSWORD` | MySQLプロファイル用。専用のDBとユーザーを指定 |
 
 自動テストは `mvn test` で実行します。会員登録のテストはメモリ内H2、対戦のテストは一時ファイルを使用します。
+
+## Renderの公開デモ
+
+Renderでは、リポジトリの `main` をDockerのWeb Serviceとして接続し、インスタンスタイプに **Free** を選びます。Dockerfileのパスは `./Dockerfile`、ヘルスチェックは `/` です。同じ設定は `render.yaml` にも記載しています。手動で追加する環境変数はありません。ポートはRenderの `PORT` を使います。
+
+Dockerfileは `render` プロファイルで起動します。会員DBはメモリ内H2を使い、戦績ファイルはコンテナ内の一時ディレクトリに保存します。ログイン画面には起動ごとに生成する公開デモ用の認証情報が表示されます。登録と対戦には架空の情報を使用してください。無料インスタンスの停止や再作成により、会員・戦績データが初期化されます。
